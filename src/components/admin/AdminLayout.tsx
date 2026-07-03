@@ -3,23 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext1';
 import { LanguageToggle } from '@/components/LanguageToggle';
-import {
-  LayoutDashboard,
-  Package,
-  Users,
-  Truck,
-  MapPin,
-  CreditCard,
-  Star,
-  AlertTriangle,
-  Settings,
-  LogOut,
-  Menu,
-  X,
-  ChevronRight,
-  PlusCircle,
-  Shield,
-} from 'lucide-react';
+import { LayoutDashboard, Package, Users, Truck, MapPin, CreditCard, Star, TriangleAlert as AlertTriangle, OctagonAlert as AlertOctagon, Settings, LogOut, Menu, X, ChevronRight, CirclePlus as PlusCircle, Shield } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -71,6 +55,7 @@ export const AdminLayout: React.FC<{ children: React.ReactNode }> = ({ children 
       payments: 'Payments',
       ratings: 'Ratings & Reports',
       performanceAlerts: 'Performance Alerts',
+      trackingAlerts: 'Tracking Alerts',
       settings: 'Settings',
       logout: 'Logout',
       moveLine: 'Move-Line',
@@ -86,6 +71,7 @@ export const AdminLayout: React.FC<{ children: React.ReactNode }> = ({ children 
       payments: 'المدفوعات',
       ratings: 'التقييمات والتقارير',
       performanceAlerts: 'إنذارات الأداء',
+      trackingAlerts: 'إنذارات التتبع',
       settings: 'الإعدادات',
       logout: 'تسجيل الخروج',
       moveLine: 'موف-لاين',
@@ -110,6 +96,7 @@ export const AdminLayout: React.FC<{ children: React.ReactNode }> = ({ children 
     { to: '/admin/payments', icon: CreditCard, label: t.payments },
     { to: '/admin/ratings', icon: Star, label: t.ratings },
     { to: '/admin/performance-alerts', icon: AlertTriangle, label: t.performanceAlerts },
+    { to: '/admin/tracking-alerts', icon: AlertOctagon, label: t.trackingAlerts },
   ];
 
   return (

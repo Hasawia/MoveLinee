@@ -6,4 +6,5 @@ export { AdminTracking } from './AdminTracking';
 export { AdminPayments } from './AdminPayments';
 export { AdminRatings } from './AdminRatings';
 export { AdminPerformanceAlerts } from './AdminPerformanceAlerts';
+export { AdminTrackingAlerts } from './AdminTrackingAlerts';
 export { ApplicantsPage } from './ApplicantsPage';

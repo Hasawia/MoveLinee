@@ -44,6 +44,7 @@ import {
   AdminPayments,
   AdminRatings,
   AdminPerformanceAlerts,
+  AdminTrackingAlerts,
   ApplicantsPage,
 } from "@/pages/admin";
 import { AdminLogin } from "@/pages/admin/AdminLogin";
@@ -137,6 +138,7 @@ const AppRoutes = () => (
     <Route path="/admin/payments" element={<ProtectedRoute allowedRoles={['admin']}><AdminLayout><AdminPayments /></AdminLayout></ProtectedRoute>} />
     <Route path="/admin/ratings" element={<ProtectedRoute allowedRoles={['admin']}><AdminLayout><AdminRatings /></AdminLayout></ProtectedRoute>} />
     <Route path="/admin/performance-alerts" element={<ProtectedRoute allowedRoles={['admin']}><AdminLayout><AdminPerformanceAlerts /></AdminLayout></ProtectedRoute>} />
+    <Route path="/admin/tracking-alerts" element={<ProtectedRoute allowedRoles={['admin']}><AdminLayout><AdminTrackingAlerts /></AdminLayout></ProtectedRoute>} />
 
     {/* Driver routes */}
     <Route path="/driver" element={<ProtectedRoute allowedRoles={['driver']}><DriverLayout><DriverOverview /></DriverLayout></ProtectedRoute>} />

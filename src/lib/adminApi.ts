@@ -536,4 +536,50 @@ export const adminApi = {
       throw error;
     }
   },
+
+  // ============ TRACKING ALERTS ENDPOINTS ============
+
+  getTrackingAlerts: async (filters?: { status?: string; admin_attention?: boolean; order?: number }): Promise<{ results?: any[]; count?: number }> => {
+    try {
+      const params: Record<string, unknown> = {};
+      if (filters?.status) params.status = filters.status;
+      if (filters?.admin_attention !== undefined) params.admin_attention = filters.admin_attention;
+      if (filters?.order) params.order = filters.order;
+      const response = await api.get('/api/tracking-alerts/', { params });
+      return response.data;
+    } catch (error) {
+      console.error('❌ Failed to fetch tracking alerts:', error);
+      throw error;
+    }
+  },
+
+  getTrackingAlertsSummary: async (): Promise<{ total: number; open: number; resolved: number; needs_attention: number }> => {
+    try {
+      const response = await api.get('/api/tracking-alerts/summary');
+      return response.data;
+    } catch (error) {
+      console.error('❌ Failed to fetch tracking alerts summary:', error);
+      throw error;
+    }
+  },
+
+  resolveTrackingAlert: async (alertId: number): Promise<any> => {
+    try {
+      const response = await api.post(`/api/tracking-alerts/${alertId}/resolve`);
+      return response.data;
+    } catch (error) {
+      console.error('❌ Failed to resolve tracking alert:', error);
+      throw error;
+    }
+  },
+
+  submitDriverResponse: async (alertId: number, payload: { reason: string; note: string }): Promise<any> => {
+    try {
+      const response = await api.post(`/api/tracking-alerts/${alertId}/driver-response`, payload);
+      return response.data;
+    } catch (error) {
+      console.error('❌ Failed to submit driver response:', error);
+      throw error;
+    }
+  },
 };
