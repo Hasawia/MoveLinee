@@ -1,6 +1,6 @@
-// Base API configuration
-// Using empty string to use Vite proxy (configured in vite.config.ts)
-export const API_BASE_URL = 'https://trispermous-hamfistedly-douglas.ngrok-free.dev';
+// Keep browser requests same-origin so the Vite development proxy can forward
+// `/api` calls to the backend without triggering browser CORS enforcement.
+export const API_BASE_URL = '';
 
 // Default headers for API requests
 export const getHeaders = () => {
